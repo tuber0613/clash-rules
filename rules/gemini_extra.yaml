@@ -1,0 +1,6 @@
+# NAME: GeminiExtra
+# DESCRIPTION: Supplemental Google AI Studio & Gemini API domains
+# BEHAVIOR: classical
+payload:
+  - DOMAIN-SUFFIX,aistudio.google.com
+  - DOMAIN-SUFFIX,generativelanguage.googleapis.com

@@ -1,0 +1,15 @@
+# NAME: DirectCustom
+# DESCRIPTION: Personal high-priority DIRECT domains (e.g. domestic video CDNs resolved to overseas IPs)
+# BEHAVIOR: classical
+payload:
+  # Domestic video CDNs that resolve to overseas IPs and block proxy exits
+  - DOMAIN-SUFFIX,zuidazym3u8.com
+  - DOMAIN-SUFFIX,ppqrrs.com
+  - DOMAIN-SUFFIX,bfllvip.com
+  - DOMAIN-SUFFIX,feifei-online.com
+  - DOMAIN-SUFFIX,ffzy-plays.com
+  - DOMAIN-SUFFIX,jisuzyv.com
+  - DOMAIN-SUFFIX,lz-cdn3.com
+  - DOMAIN-SUFFIX,lzcdn27.com
+  - DOMAIN-KEYWORD,lzcdn
+  - DOMAIN-KEYWORD,lz-cdn

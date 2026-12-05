@@ -1,0 +1,302 @@
+# Mihomo / Clash Verge Rev / Mihomo Party / Stash YAML Override Template
+# Architecture: Anti-Pollution DNS Split + blackmatrix7 Enhanced Whitelist
+# Repo: https://github.com/tuber0613/clash-rules
+#
+# NOTE:
+# - This YAML template assumes standard proxy-group names:
+#   Proxies, Final, OpenAI, Google, Apple, Microsoft, Bilibili, Steam,
+#   YouTube, Netflix, Disney, Hbomax, Bahamut, Spotify, Telegram, PayPal.
+# - If your subscription uses different group names (e.g. "🚀 节点选择"),
+#   prefer using `override.js` which auto-detects group names across providers.
+
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  proxy-server-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+  direct-nameserver:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+  nameserver:
+    - https://1.1.1.1/dns-query#Proxies
+    - https://8.8.8.8/dns-query#Proxies
+  nameserver-policy:
+    "geosite:cn,private,apple-cn":
+      - https://dns.alidns.com/dns-query
+      - https://doh.pub/dns-query
+    "rule-set:bm7_ChinaMax_Domain":
+      - https://dns.alidns.com/dns-query
+      - https://doh.pub/dns-query
+    "+.cn":
+      - https://dns.alidns.com/dns-query
+      - https://doh.pub/dns-query
+    "+.apple.com":
+      - https://dns.alidns.com/dns-query
+      - https://doh.pub/dns-query
+    "+.icloud.com":
+      - https://dns.alidns.com/dns-query
+      - https://doh.pub/dns-query
+    "+.icloud-content.com":
+      - https://dns.alidns.com/dns-query
+      - https://doh.pub/dns-query
+    "+.mzstatic.com":
+      - https://dns.alidns.com/dns-query
+      - https://doh.pub/dns-query
+    "+.microsoft.com":
+      - https://dns.alidns.com/dns-query
+      - https://doh.pub/dns-query
+    "+.msftncsi.com":
+      - https://dns.alidns.com/dns-query
+      - https://doh.pub/dns-query
+    "+.msftconnecttest.com":
+      - https://dns.alidns.com/dns-query
+      - https://doh.pub/dns-query
+    "+.windowsupdate.com":
+      - https://dns.alidns.com/dns-query
+      - https://doh.pub/dns-query
+    "+.bilibili.com":
+      - https://dns.alidns.com/dns-query
+      - https://doh.pub/dns-query
+    "+.bilivideo.com":
+      - https://dns.alidns.com/dns-query
+      - https://doh.pub/dns-query
+
+rule-providers:
+  my_DirectCustom:
+    type: http
+    behavior: classical
+    url: https://testingcf.jsdelivr.net/gh/tuber0613/clash-rules@main/rules/direct_custom.yaml
+    path: ./ruleset/my_DirectCustom.yaml
+    interval: 86400
+  my_AIExtra:
+    type: http
+    behavior: classical
+    url: https://testingcf.jsdelivr.net/gh/tuber0613/clash-rules@main/rules/ai_extra.yaml
+    path: ./ruleset/my_AIExtra.yaml
+    interval: 86400
+  my_GeminiExtra:
+    type: http
+    behavior: classical
+    url: https://testingcf.jsdelivr.net/gh/tuber0613/clash-rules@main/rules/gemini_extra.yaml
+    path: ./ruleset/my_GeminiExtra.yaml
+    interval: 86400
+  my_NasDevExtra:
+    type: http
+    behavior: classical
+    url: https://testingcf.jsdelivr.net/gh/tuber0613/clash-rules@main/rules/nas_dev_extra.yaml
+    path: ./ruleset/my_NasDevExtra.yaml
+    interval: 86400
+  bm7_Lan:
+    type: http
+    behavior: classical
+    url: https://testingcf.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Lan/Lan.yaml
+    path: ./ruleset/bm7_Lan.yaml
+    interval: 86400
+  bm7_Direct:
+    type: http
+    behavior: classical
+    url: https://testingcf.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Direct/Direct.yaml
+    path: ./ruleset/bm7_Direct.yaml
+    interval: 86400
+  bm7_PrivateTracker:
+    type: http
+    behavior: classical
+    url: https://testingcf.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/PrivateTracker/PrivateTracker.yaml
+    path: ./ruleset/bm7_PrivateTracker.yaml
+    interval: 86400
+  bm7_Download:
+    type: http
+    behavior: classical
+    url: https://testingcf.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Download/Download.yaml
+    path: ./ruleset/bm7_Download.yaml
+    interval: 86400
+  bm7_SteamCN:
+    type: http
+    behavior: classical
+    url: https://testingcf.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/SteamCN/SteamCN.yaml
+    path: ./ruleset/bm7_SteamCN.yaml
+    interval: 86400
+  bm7_Bilibili:
+    type: http
+    behavior: classical
+    url: https://testingcf.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/BiliBili/BiliBili.yaml
+    path: ./ruleset/bm7_Bilibili.yaml
+    interval: 86400
+  bm7_OpenAI:
+    type: http
+    behavior: classical
+    url: https://testingcf.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/OpenAI/OpenAI.yaml
+    path: ./ruleset/bm7_OpenAI.yaml
+    interval: 86400
+  bm7_Claude:
+    type: http
+    behavior: classical
+    url: https://testingcf.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Claude/Claude.yaml
+    path: ./ruleset/bm7_Claude.yaml
+    interval: 86400
+  bm7_Copilot:
+    type: http
+    behavior: classical
+    url: https://testingcf.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Copilot/Copilot.yaml
+    path: ./ruleset/bm7_Copilot.yaml
+    interval: 86400
+  bm7_Bing:
+    type: http
+    behavior: classical
+    url: https://testingcf.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Bing/Bing.yaml
+    path: ./ruleset/bm7_Bing.yaml
+    interval: 86400
+  bm7_Gemini:
+    type: http
+    behavior: classical
+    url: https://testingcf.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Gemini/Gemini.yaml
+    path: ./ruleset/bm7_Gemini.yaml
+    interval: 86400
+  bm7_Apple:
+    type: http
+    behavior: classical
+    url: https://testingcf.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Apple/Apple_Classical.yaml
+    path: ./ruleset/bm7_Apple.yaml
+    interval: 86400
+  bm7_Microsoft:
+    type: http
+    behavior: classical
+    url: https://testingcf.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Microsoft/Microsoft.yaml
+    path: ./ruleset/bm7_Microsoft.yaml
+    interval: 86400
+  bm7_Steam:
+    type: http
+    behavior: classical
+    url: https://testingcf.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Steam/Steam.yaml
+    path: ./ruleset/bm7_Steam.yaml
+    interval: 86400
+  bm7_YouTube:
+    type: http
+    behavior: classical
+    url: https://testingcf.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/YouTube/YouTube.yaml
+    path: ./ruleset/bm7_YouTube.yaml
+    interval: 86400
+  bm7_Netflix:
+    type: http
+    behavior: classical
+    url: https://testingcf.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Netflix/Netflix_Classical.yaml
+    path: ./ruleset/bm7_Netflix.yaml
+    interval: 86400
+  bm7_Disney:
+    type: http
+    behavior: classical
+    url: https://testingcf.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Disney/Disney.yaml
+    path: ./ruleset/bm7_Disney.yaml
+    interval: 86400
+  bm7_HBO:
+    type: http
+    behavior: classical
+    url: https://testingcf.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/HBO/HBO.yaml
+    path: ./ruleset/bm7_HBO.yaml
+    interval: 86400
+  bm7_Bahamut:
+    type: http
+    behavior: classical
+    url: https://testingcf.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Bahamut/Bahamut.yaml
+    path: ./ruleset/bm7_Bahamut.yaml
+    interval: 86400
+  bm7_Spotify:
+    type: http
+    behavior: classical
+    url: https://testingcf.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Spotify/Spotify.yaml
+    path: ./ruleset/bm7_Spotify.yaml
+    interval: 86400
+  bm7_Telegram:
+    type: http
+    behavior: classical
+    url: https://testingcf.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Telegram/Telegram.yaml
+    path: ./ruleset/bm7_Telegram.yaml
+    interval: 86400
+  bm7_Google:
+    type: http
+    behavior: classical
+    url: https://testingcf.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Google/Google.yaml
+    path: ./ruleset/bm7_Google.yaml
+    interval: 86400
+  bm7_GitHub:
+    type: http
+    behavior: classical
+    url: https://testingcf.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/GitHub/GitHub.yaml
+    path: ./ruleset/bm7_GitHub.yaml
+    interval: 86400
+  bm7_Docker:
+    type: http
+    behavior: classical
+    url: https://testingcf.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Docker/Docker.yaml
+    path: ./ruleset/bm7_Docker.yaml
+    interval: 86400
+  bm7_PayPal:
+    type: http
+    behavior: classical
+    url: https://testingcf.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/PayPal/PayPal.yaml
+    path: ./ruleset/bm7_PayPal.yaml
+    interval: 86400
+  bm7_GlobalMedia:
+    type: http
+    behavior: classical
+    url: https://testingcf.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/GlobalMedia/GlobalMedia_Classical.yaml
+    path: ./ruleset/bm7_GlobalMedia.yaml
+    interval: 86400
+  bm7_Proxy:
+    type: http
+    behavior: classical
+    url: https://testingcf.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Proxy/Proxy_Classical.yaml
+    path: ./ruleset/bm7_Proxy.yaml
+    interval: 86400
+  bm7_ChinaMax_Domain:
+    type: http
+    behavior: domain
+    url: https://testingcf.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/ChinaMax/ChinaMax_Domain.yaml
+    path: ./ruleset/bm7_ChinaMax_Domain.yaml
+    interval: 86400
+
+rules:
+  - RULE-SET,my_DirectCustom,DIRECT
+  - RULE-SET,bm7_Lan,DIRECT
+  - RULE-SET,bm7_Direct,DIRECT
+  - RULE-SET,bm7_PrivateTracker,DIRECT
+  - RULE-SET,bm7_Download,DIRECT
+  - RULE-SET,bm7_SteamCN,DIRECT
+  - RULE-SET,bm7_Bilibili,Bilibili
+  - DOMAIN-SUFFIX,cn,DIRECT
+  - RULE-SET,bm7_OpenAI,OpenAI
+  - RULE-SET,bm7_Claude,OpenAI
+  - RULE-SET,bm7_Copilot,OpenAI
+  - RULE-SET,bm7_Bing,OpenAI
+  - RULE-SET,my_AIExtra,OpenAI
+  - RULE-SET,bm7_Gemini,Google
+  - RULE-SET,my_GeminiExtra,Google
+  - RULE-SET,bm7_Apple,Apple
+  - RULE-SET,bm7_Microsoft,Microsoft
+  - RULE-SET,bm7_YouTube,YouTube
+  - RULE-SET,bm7_Netflix,Netflix
+  - RULE-SET,bm7_Disney,Disney
+  - RULE-SET,bm7_HBO,Hbomax
+  - RULE-SET,bm7_Bahamut,Bahamut
+  - RULE-SET,bm7_Spotify,Spotify
+  - RULE-SET,bm7_Telegram,Telegram
+  - RULE-SET,bm7_Google,Google
+  - RULE-SET,bm7_PayPal,PayPal
+  - RULE-SET,bm7_Steam,Steam
+  - RULE-SET,bm7_GitHub,Proxies
+  - RULE-SET,bm7_Docker,Proxies
+  - RULE-SET,my_NasDevExtra,Proxies
+  - RULE-SET,bm7_GlobalMedia,Proxies
+  - RULE-SET,bm7_Proxy,Proxies
+  - RULE-SET,bm7_ChinaMax_Domain,DIRECT
+  - GEOSITE,cn,DIRECT
+  - GEOIP,CN,DIRECT
+  - MATCH,Final

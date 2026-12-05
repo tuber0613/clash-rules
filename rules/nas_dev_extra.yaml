@@ -1,0 +1,24 @@
+# NAME: NasDevExtra
+# DESCRIPTION: Container registries, AI model hubs, NAS media scrapers, and public overseas DNS
+# BEHAVIOR: classical
+payload:
+  # Container registries & AI hubs
+  - DOMAIN-SUFFIX,ghcr.io
+  - DOMAIN-SUFFIX,gcr.io
+  - DOMAIN-SUFFIX,quay.io
+  - DOMAIN-SUFFIX,registry.k8s.io
+  - DOMAIN-SUFFIX,huggingface.co
+  # NAS media scrapers (TMDB / TVDB / Fanart / IMDB / OpenSubtitles / MoviePilot)
+  - DOMAIN-SUFFIX,themoviedb.org
+  - DOMAIN-SUFFIX,tmdb.org
+  - DOMAIN-SUFFIX,thetvdb.com
+  - DOMAIN-SUFFIX,fanart.tv
+  - DOMAIN-SUFFIX,imdb.com
+  - DOMAIN-SUFFIX,opensubtitles.org
+  - DOMAIN-SUFFIX,opensubtitles.com
+  - DOMAIN-SUFFIX,movie-pilot.org
+  # Overseas public DNS
+  - IP-CIDR,8.8.8.8/32,no-resolve
+  - IP-CIDR,8.8.4.4/32,no-resolve
+  - IP-CIDR,1.1.1.1/32,no-resolve
+  - IP-CIDR,1.0.0.1/32,no-resolve
