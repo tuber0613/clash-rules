@@ -21,10 +21,21 @@ end
 base = read("override.yaml")
 stash = read("stash/Tuber.stoverride")
 check(!stash.key?("dns") && File.read("stash/Tuber.stoverride").include?("rules: #!replace"), "Stash merge")
-names = stash.fetch("proxy-groups").map { |g| g["name"] } + %w[DIRECT REJECT]
-stash["proxy-groups"].each { |g| check((Array(g["proxies"]) - names).empty?, "Stash choices") }
-check(stash.fetch("rules").all? { |s| names.include?(s.split(",").last) }, "Stash targets")
-check(stash["rules"].map { |s| s.sub("RULE-SET,tuber_", "RULE-SET,").sub(",Tuber · ", ",") } == base["rules"], "Stash order")
+check(!stash.key?("proxy-groups") && !stash.key?("proxies") && !stash.key?("proxy-providers"), "Stash must preserve subscription groups and nodes")
+check(stash["arguments-version"] == 1, "Stash arguments version")
+defaults = stash.fetch("arguments").transform_values { |arg| arg.fetch("default") }
+render = lambda do |params|
+  stash.fetch("rules").map do |rule|
+    rule.sub("RULE-SET,tuber_", "RULE-SET,").gsub(/\$\{args\.(\w+)\}/) { params.fetch(Regexp.last_match(1)) }
+  end
+end
+original = read("config/groups.yaml")
+expected = base.fetch("rules").map do |rule|
+  rule.sub(/[^,]+$/) { |name| original.dig(name, "stash") || name }
+end
+check(render.call(defaults) == expected, "Stash route order and original group references")
+custom = defaults.transform_values { "🇺🇸 美国" }
+check(render.call(custom) == expected.map { |rule| rule.sub(/[^,]+$/) { |name| %w[DIRECT REJECT].include?(name) ? name : "🇺🇸 美国" } }, "Stash custom names")
 base["rule-providers"].each do |k, p|
   mobile = stash["rule-providers"].fetch("tuber_"+k)
   check(%w[behavior url interval].all? { |key| mobile[key] == p[key] }, "Stash provider #{k}")

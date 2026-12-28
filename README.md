@@ -24,6 +24,9 @@
 | 直连域名、国内视频 CDN | [direct_custom.yaml](https://github.com/tuber0613/clash-rules/edit/main/rules/direct_custom.yaml) | DIRECT |
 | ChatGPT、Claude、Cursor 等 | [ai_extra.yaml](https://github.com/tuber0613/clash-rules/edit/main/rules/ai_extra.yaml) | OpenAI |
 | Gemini、AI Studio、Google AI API | [gemini_extra.yaml](https://github.com/tuber0613/clash-rules/edit/main/rules/gemini_extra.yaml) | Google |
+| 强制走默认代理 | [proxy_override.yaml](rules/proxy_override.yaml) | Proxies |
+| Meta 服务、美国金融 | [us_meta.yaml](rules/us_meta.yaml) · [us_finance.yaml](rules/us_finance.yaml) | US |
+| TMDB 与部分 X 媒体域名 | [media_stdhk.yaml](rules/media_stdhk.yaml) | StandardHK，Stash 默认用 HK |
 | Docker、模型下载、NAS 刮削及指定公共 DNS IP | [nas_dev_extra.yaml](https://github.com/tuber0613/clash-rules/edit/main/rules/nas_dev_extra.yaml) | Proxies |
 
 例如给 AI 组增加一个域名，打开上表的 AI 文件，在原有 `payload:` 列表末尾追加一行，保留其他条目并提交到 `main`。
@@ -60,19 +63,28 @@
 <a id="stash"></a>
 ### Stash · iPhone / iPad / Mac
 
-1. 使用 Stash 5.1 或更新版本，先启用自己的节点订阅。若之前导入过本地版 Tuber 覆写，先停用它。
-2. 用 Safari 打开 [一键安装远程覆写](https://link.stash.ws/install-override/raw.githubusercontent.com/tuber0613/clash-rules/main/stash/Tuber.stoverride)，确认并启用。若没有跳转，在 Stash 的「覆写」管理页添加远程覆写，粘贴下面的地址。
+**沿用原订阅里的节点组和已选节点。** 这个版本只改规则和规则集，不创建新的策略组。订阅中的 OpenAI 原来选了 US，US 下面选了某个节点，更新后仍会沿这条路径走。若 OpenAI、Google 已选 Proxies，只需切换原来的 Proxies 即可一起切换。
+
+1. 使用 Stash 5.1 或更新版本，先启用自己的订阅。**已经通过此地址安装的用户**，在覆写列表更新「Tuber 分流」并重新应用即可，无需重装。若之前导入的是本地文件，先停用旧版，再安装下面的远程版。
+2. 首次安装时，用 Safari 打开 [一键安装远程覆写](https://link.stash.ws/install-override/raw.githubusercontent.com/tuber0613/clash-rules/main/stash/Tuber.stoverride)，确认并启用。若没有跳转，在 Stash 的「覆写」管理页添加远程覆写，粘贴下面的地址。
 
    ```text
    https://raw.githubusercontent.com/tuber0613/clash-rules/main/stash/Tuber.stoverride
    ```
 
-3. 切换到「规则」模式，打开策略组，在 **Tuber · Proxies** 选一个可用节点。按需为 **Tuber · OpenAI**、**Tuber · Google** 单独选节点。Apple、Microsoft、Bilibili 默认直连，Final 默认跟随 Proxies。
-4. 打开连接记录，检查请求命中的规则和实际出口。原订阅的组仍会显示，本覆写使用带 `Tuber ·` 前缀的组。
+3. **同名组无需设置**，直接启用并选择规则模式。若出现找不到策略组的提示，在「覆写 → Tuber 分流 → 参数」只改名称不同的项，再保存并应用。填原订阅的完整组名，包含空格、大小写和 emoji。缺少某个专用组时，可将对应参数设为已有的代理组名。
+4. 连接后检查策略页。旧版的 `Tuber · Proxies` 等重复组应已消失。打开连接详情，确认实际出口，例如访问 Cursor 时查看是否命中原有 OpenAI 组。若仍看到重复组，检查是否同时启用了旧版本地覆写。
 
-**更新与恢复**　个人规则集自动刷新。主覆写更新时，在远程覆写列表更新并重新应用，若当前版本提供自动更新也可开启。停用覆写即可恢复原分流。远程地址不通时，可下载 [覆写文件](stash/Tuber.stoverride) 后用 Stash 打开，本地副本需要手动替换。
+| 规则用途 | 默认引用的原订阅组 | 如何调整 |
+| --- | --- | --- |
+| 通用代理、AI、Google、流媒体 | Proxies、OpenAI、Google、Netflix 等同名组 | 直接在原来的组里选择已有地区组或节点 |
+| Meta 和美国金融 | US | 复用 US 已选的节点 |
+| StandardHK 对应的媒体域名 | HK | 若有专用组，在参数中把 StandardHK 改为该组名 |
+| 兜底 | Final | 沿用原来的选择，包括 DIRECT |
 
-**平台差异**　使用 `include-all` 收集订阅的节点和代理集，使用 `rules: #!replace` 替换原规则。保留 Stash 原 DNS。iOS 不支持按本机进程分流，桌面上的进程规则不会同步到手机。
+**更新与恢复**　个人规则集自动刷新。主覆写更新后重新应用，Stash 会保留仍然适用的自定义参数。停用覆写即可恢复原规则。远程地址不通时，可下载 [覆写文件](stash/Tuber.stoverride) 后用 Stash 打开，本地副本需要手动替换。
+
+**适用范围**　需要带策略组的订阅。原订阅决定各组可以选择的成员，`include-all` 不会自动列出其他策略组。覆写使用 `rules: #!replace`，保留原 DNS，且不导入桌面进程规则。此前只在旧版 `Tuber ·` 组中设置的选择不会迁移到原组。
 
 [官方覆写说明](https://stash.wiki/configuration/override) · [策略组](https://stash.wiki/proxy-protocols/proxy-groups) · [规则集](https://stash.wiki/rules/rule-set) · [安装链接](https://stash.wiki/faq/url-schema)
 
