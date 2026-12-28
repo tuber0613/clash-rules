@@ -1,0 +1,60 @@
+# 仅供 Mihomo 系客户端。脚本会把 #Proxies 替换为订阅的实际代理组。
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  proxy-server-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+  direct-nameserver:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+  nameserver:
+    - https://1.1.1.1/dns-query#Proxies
+    - https://8.8.8.8/dns-query#Proxies
+  nameserver-policy:
+    "geosite:cn,private,apple-cn":
+      - https://dns.alidns.com/dns-query
+      - https://doh.pub/dns-query
+    "rule-set:bm7_ChinaMax_Domain":
+      - https://dns.alidns.com/dns-query
+      - https://doh.pub/dns-query
+    "+.cn":
+      - https://dns.alidns.com/dns-query
+      - https://doh.pub/dns-query
+    "+.apple.com":
+      - https://dns.alidns.com/dns-query
+      - https://doh.pub/dns-query
+    "+.icloud.com":
+      - https://dns.alidns.com/dns-query
+      - https://doh.pub/dns-query
+    "+.icloud-content.com":
+      - https://dns.alidns.com/dns-query
+      - https://doh.pub/dns-query
+    "+.mzstatic.com":
+      - https://dns.alidns.com/dns-query
+      - https://doh.pub/dns-query
+    "+.microsoft.com":
+      - https://dns.alidns.com/dns-query
+      - https://doh.pub/dns-query
+    "+.msftncsi.com":
+      - https://dns.alidns.com/dns-query
+      - https://doh.pub/dns-query
+    "+.msftconnecttest.com":
+      - https://dns.alidns.com/dns-query
+      - https://doh.pub/dns-query
+    "+.windowsupdate.com":
+      - https://dns.alidns.com/dns-query
+      - https://doh.pub/dns-query
+    "+.bilibili.com":
+      - https://dns.alidns.com/dns-query
+      - https://doh.pub/dns-query
+    "+.bilivideo.com":
+      - https://dns.alidns.com/dns-query
+      - https://doh.pub/dns-query

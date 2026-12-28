@@ -1,0 +1,41 @@
+name: Build and test overrides
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Generate and test all clients
+        run: |
+          ruby scripts/build.rb
+          ruby scripts/test.rb
+          git diff --check
+
+  publish:
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - name: Commit changed overrides only
+        run: |
+          ruby scripts/build.rb
+          git add -- override.js override.yaml openclash/openclash_custom_overwrite.sh stash/Tuber.stoverride
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'build: refresh generated client overrides'
+          git push origin HEAD:main

@@ -1,0 +1,39 @@
+# 时间单位为秒。sources 定义公共前缀和刷新周期。
+sources:
+  personal: {base: 'https://testingcf.jsdelivr.net/gh/tuber0613/clash-rules@main/rules', interval: 3600}
+  bm7: {base: 'https://testingcf.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash', interval: 86400}
+
+# 规则集名称对应 [来源, 相对路径, 匹配模式]，省略匹配模式时使用 classical。
+providers:
+  my_DirectCustom: [personal, direct_custom.yaml]
+  my_AIExtra: [personal, ai_extra.yaml]
+  my_GeminiExtra: [personal, gemini_extra.yaml]
+  my_NasDevExtra: [personal, nas_dev_extra.yaml]
+  bm7_Lan: [bm7, Lan/Lan.yaml]
+  bm7_Direct: [bm7, Direct/Direct.yaml]
+  bm7_PrivateTracker: [bm7, PrivateTracker/PrivateTracker.yaml]
+  bm7_Download: [bm7, Download/Download.yaml]
+  bm7_SteamCN: [bm7, SteamCN/SteamCN.yaml]
+  bm7_Bilibili: [bm7, BiliBili/BiliBili.yaml]
+  bm7_OpenAI: [bm7, OpenAI/OpenAI.yaml]
+  bm7_Claude: [bm7, Claude/Claude.yaml]
+  bm7_Copilot: [bm7, Copilot/Copilot.yaml]
+  bm7_Bing: [bm7, Bing/Bing.yaml]
+  bm7_Gemini: [bm7, Gemini/Gemini.yaml]
+  bm7_Apple: [bm7, Apple/Apple_Classical.yaml]
+  bm7_Microsoft: [bm7, Microsoft/Microsoft.yaml]
+  bm7_Steam: [bm7, Steam/Steam.yaml]
+  bm7_YouTube: [bm7, YouTube/YouTube.yaml]
+  bm7_Netflix: [bm7, Netflix/Netflix_Classical.yaml]
+  bm7_Disney: [bm7, Disney/Disney.yaml]
+  bm7_HBO: [bm7, HBO/HBO.yaml]
+  bm7_Bahamut: [bm7, Bahamut/Bahamut.yaml]
+  bm7_Spotify: [bm7, Spotify/Spotify.yaml]
+  bm7_Telegram: [bm7, Telegram/Telegram.yaml]
+  bm7_Google: [bm7, Google/Google.yaml]
+  bm7_GitHub: [bm7, GitHub/GitHub.yaml]
+  bm7_Docker: [bm7, Docker/Docker.yaml]
+  bm7_PayPal: [bm7, PayPal/PayPal.yaml]
+  bm7_GlobalMedia: [bm7, GlobalMedia/GlobalMedia_Classical.yaml]
+  bm7_Proxy: [bm7, Proxy/Proxy_Classical.yaml]
+  bm7_ChinaMax_Domain: [bm7, ChinaMax/ChinaMax_Domain.yaml, domain]

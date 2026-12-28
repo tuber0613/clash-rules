@@ -1,0 +1,18 @@
+# 按从左到右的顺序匹配订阅组名，忽略大小写。没有匹配项时使用 fallback。
+# Proxies 优先选择普通 select 组。Stash 为每项生成一个独立策略组。
+Proxies:   {match: ['\bProxies\b', '\bProxy\b', 节点选择, 手动切换, 默认代理, 代理], fallback: select}
+OpenAI:    {match: [OpenAI, ChatGPT, '\bAI\b', 人工智能], fallback: Proxies}
+Google:    {match: [Google, 谷歌], fallback: Proxies}
+Apple:     {match: [Apple, 苹果], fallback: DIRECT}
+Microsoft: {match: [Microsoft, 微软], fallback: DIRECT}
+Bilibili:  {match: [BiliBili, 哔哩], fallback: DIRECT}
+Steam:     {match: [Steam], fallback: Proxies}
+YouTube:   {match: [YouTube, 油管], fallback: Proxies}
+Netflix:   {match: [Netflix, 奈飞], fallback: Proxies}
+Disney:    {match: [Disney, 迪士尼], fallback: Proxies}
+Hbomax:    {match: [HBO], fallback: Proxies}
+Bahamut:   {match: [Bahamut, 巴哈], fallback: Proxies}
+Spotify:   {match: [Spotify], fallback: Proxies}
+Telegram:  {match: [Telegram, 电报], fallback: Proxies}
+PayPal:    {match: [PayPal], fallback: Proxies}
+Final:     {match: ['\bFinal\b', 漏网之鱼, 兜底, '\bMatch\b'], fallback: Proxies}
