@@ -42,6 +42,15 @@ spec["groups"].each do |key, definition|
     break
   end
 end
+
+# Build a url-test group from nodes when the subscription has no such group (e.g. StandardHK).
+spec["groups"].each do |key, definition|
+  next unless definition["filter"]
+  next if groups.any? { |g| g["name"] == key } || target[key] != definition["fallback"]
+  groups << {"name"=>key, "type"=>"url-test", "include-all"=>true, "filter"=>definition["filter"],
+             "url"=>"https://www.gstatic.com/generate_204", "interval"=>300, "tolerance"=>30}
+  target[key] = key
+end
 groups.each do |g|
   items = g["proxies"]
   next unless items.is_a?(Array) && g["name"] != target["Proxies"]

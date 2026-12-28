@@ -155,7 +155,7 @@ https://raw.githubusercontent.com/tuber0613/clash-rules/main/override.js
 | 个人域名或 IP | [rules/](rules/) 下对应文件的 `payload` |
 | 匹配顺序、目标策略 | [config/routing.yaml](config/routing.yaml) |
 | 新增规则集、URL、刷新间隔 | [config/providers.yaml](config/providers.yaml)，新增时同时在 routing 中引用 |
-| 组名识别、别名、缺失时走哪一组 | [config/groups.yaml](config/groups.yaml)，新增组后在 routing 中使用 |
+| 组名识别、别名、缺失时走哪一组 | [config/groups.yaml](config/groups.yaml)，新增组后在 routing 中使用；可选 `filter` 在订阅缺少该组时由 OpenClash 按节点名自动建 url-test 组（如 `StandardHK: ... filter: '香港标准 IEPL'`） |
 | Mihomo 系 DNS | [config/dns.yaml](config/dns.yaml)，Stash 保留本地 DNS |
 | JS 和 OpenClash 的客户端逻辑 | [templates/](templates/) |
 

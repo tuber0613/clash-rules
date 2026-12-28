@@ -16,5 +16,5 @@ Spotify:   {match: [Spotify], fallback: Proxies}
 Telegram:  {match: [Telegram, 电报], fallback: Proxies}
 PayPal:    {match: [PayPal], fallback: Proxies}
 US:        {match: ['\bUS\b', 美国], fallback: Proxies}
-StandardHK: {match: ['\bStandardHK\b', 标准HK, 标准 HK], fallback: Proxies}
+StandardHK: {match: ['\bStandardHK\b', 标准HK, 标准 HK], fallback: Proxies, filter: '香港标准 IEPL'}
 Final:     {match: ['\bFinal\b', 漏网之鱼, 兜底, '\bMatch\b'], fallback: Proxies}
