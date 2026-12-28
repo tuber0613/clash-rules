@@ -516,7 +516,8 @@ function main(config) {
           "标准HK",
           "标准 HK"
         ],
-        "fallback": "Proxies"
+        "fallback": "Proxies",
+        "filter": "香港标准 IEPL"
       },
       "Final": {
         "match": [

@@ -412,6 +412,7 @@ groups:
     - 标准HK
     - 标准 HK
     fallback: Proxies
+    filter: 香港标准 IEPL
   Final:
     match:
     - "\\bFinal\\b"
@@ -453,6 +454,18 @@ spec["groups"].each do |key, definition|
     target[key] = hit["name"]
     break
   end
+end
+
+# Build a url-test group from nodes when the subscription has no such group (e.g. StandardHK).
+node_names = Array(cfg["proxies"]).map { |p| p.is_a?(Hash) ? p["name"].to_s : "" }
+spec["groups"].each do |key, definition|
+  pattern = definition["filter"]
+  next unless pattern
+  next if groups.any? { |g| g["name"] == key } || target[key] != target[definition["fallback"]]
+  next unless node_names.any? { |n| Regexp.new(pattern, Regexp::IGNORECASE).match?(n) }
+  groups << {"name"=>key, "type"=>"url-test", "include-all"=>true, "filter"=>pattern,
+             "url"=>"https://www.gstatic.com/generate_204", "interval"=>300, "tolerance"=>30}
+  target[key] = key
 end
 groups.each do |g|
   items = g["proxies"]
