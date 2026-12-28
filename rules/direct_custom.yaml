@@ -13,3 +13,9 @@ payload:
   - DOMAIN-SUFFIX,lzcdn27.com
   - DOMAIN-KEYWORD,lzcdn
   - DOMAIN-KEYWORD,lz-cdn
+  # TMDB image CDNs (direct, zero proxy traffic)
+  - DOMAIN,image.tmdb.org
+  - DOMAIN,tmdb-image-prod.b-cdn.net
+  # Airport subscription endpoints
+  - DOMAIN-SUFFIX,api-huacloud.com
+  - DOMAIN-SUFFIX,xmancdn.net

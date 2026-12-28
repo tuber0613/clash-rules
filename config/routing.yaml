@@ -1,6 +1,9 @@
 # 从上到下，首条命中生效。末项使用 config/groups.yaml 的组名或 DIRECT、REJECT。
 rules:
   - RULE-SET,my_DirectCustom,DIRECT
+  - RULE-SET,my_ProxyOverride,Proxies
+  - RULE-SET,my_USMeta,US
+  - RULE-SET,my_USFinance,US
   - RULE-SET,bm7_Lan,DIRECT
   - RULE-SET,bm7_Direct,DIRECT
   - RULE-SET,bm7_PrivateTracker,DIRECT
@@ -29,6 +32,7 @@ rules:
   - RULE-SET,bm7_Steam,Steam
   - RULE-SET,bm7_GitHub,Proxies
   - RULE-SET,bm7_Docker,Proxies
+  - RULE-SET,my_MediaStdHK,StandardHK
   - RULE-SET,my_NasDevExtra,Proxies
   - RULE-SET,bm7_GlobalMedia,Proxies
   - RULE-SET,bm7_Proxy,Proxies

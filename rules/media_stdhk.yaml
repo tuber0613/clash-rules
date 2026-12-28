@@ -1,0 +1,9 @@
+# NAME: MediaStdHK
+# DESCRIPTION: TMDB API and X/Twitter media CDNs routed to the lighter StandardHK group
+# BEHAVIOR: classical
+payload:
+  - DOMAIN-SUFFIX,themoviedb.org
+  - DOMAIN-SUFFIX,tmdb.org
+  - DOMAIN,video.twimg.com
+  - DOMAIN,video-s.twimg.com
+  - DOMAIN,pbs.twimg.com

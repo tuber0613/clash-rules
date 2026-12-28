@@ -8,15 +8,14 @@ payload:
   - DOMAIN-SUFFIX,quay.io
   - DOMAIN-SUFFIX,registry.k8s.io
   - DOMAIN-SUFFIX,huggingface.co
-  # NAS media scrapers (TMDB / TVDB / Fanart / IMDB / OpenSubtitles / MoviePilot)
-  - DOMAIN-SUFFIX,themoviedb.org
-  - DOMAIN-SUFFIX,tmdb.org
+  # NAS media scrapers (TVDB / Fanart / IMDB / OpenSubtitles / MoviePilot)
   - DOMAIN-SUFFIX,thetvdb.com
   - DOMAIN-SUFFIX,fanart.tv
   - DOMAIN-SUFFIX,imdb.com
   - DOMAIN-SUFFIX,opensubtitles.org
   - DOMAIN-SUFFIX,opensubtitles.com
   - DOMAIN-SUFFIX,movie-pilot.org
+  - DOMAIN-SUFFIX,flower.yt
   # Overseas public DNS
   - IP-CIDR,8.8.8.8/32,no-resolve
   - IP-CIDR,8.8.4.4/32,no-resolve

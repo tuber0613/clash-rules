@@ -1,0 +1,7 @@
+# NAME: ProxyOverride
+# DESCRIPTION: Domains misclassified by upstream DIRECT rules; force through Proxies
+# BEHAVIOR: classical
+payload:
+  # Bangumi misclassified in bm7_Direct
+  - DOMAIN-SUFFIX,bgm.tv
+  - DOMAIN-SUFFIX,bangumi.tv

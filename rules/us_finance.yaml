@@ -1,0 +1,26 @@
+# NAME: USFinance
+# DESCRIPTION: US brokerages (Bank of America / Merrill / Interactive Brokers) routed to the US group
+# BEHAVIOR: classical
+payload:
+  # Bank of America (BoA / Merrill)
+  - DOMAIN-SUFFIX,bankofamerica.com
+  - DOMAIN-SUFFIX,bofa.com
+  - DOMAIN-SUFFIX,bac-assets.com
+  - DOMAIN-SUFFIX,bofasecurities.com
+  - DOMAIN-SUFFIX,merrilledge.com
+  - DOMAIN-SUFFIX,merrill.com
+  - DOMAIN-SUFFIX,ml.com
+  # Interactive Brokers
+  - DOMAIN-SUFFIX,interactivebrokers.com
+  - DOMAIN-SUFFIX,interactivebrokers.com.hk
+  - DOMAIN-SUFFIX,interactivebrokers.com.sg
+  - DOMAIN-SUFFIX,interactivebrokers.co.uk
+  - DOMAIN-SUFFIX,interactivebrokers.ie
+  - DOMAIN-SUFFIX,interactivebrokers.hk
+  - DOMAIN-SUFFIX,ibkr.com
+  - DOMAIN-SUFFIX,ibkr.com.hk
+  - DOMAIN-SUFFIX,ibkr.com.cn
+  - DOMAIN-SUFFIX,ibkr.info
+  - DOMAIN-SUFFIX,ibkrguides.com
+  - DOMAIN-SUFFIX,ibllc.com
+  - DOMAIN-SUFFIX,clientam.com
