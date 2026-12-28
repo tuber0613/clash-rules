@@ -90,6 +90,18 @@ proxy-groups:
   - Tuber · Proxies
   - DIRECT
   include-all: true
+- name: Tuber · US
+  type: select
+  proxies:
+  - Tuber · Proxies
+  - DIRECT
+  include-all: true
+- name: Tuber · StandardHK
+  type: select
+  proxies:
+  - Tuber · Proxies
+  - DIRECT
+  include-all: true
 - name: Tuber · Final
   type: select
   proxies:
@@ -110,6 +122,26 @@ rule-providers:
     behavior: classical
     format: yaml
     url: https://testingcf.jsdelivr.net/gh/tuber0613/clash-rules@main/rules/gemini_extra.yaml
+    interval: 3600
+  tuber_my_ProxyOverride:
+    behavior: classical
+    format: yaml
+    url: https://testingcf.jsdelivr.net/gh/tuber0613/clash-rules@main/rules/proxy_override.yaml
+    interval: 3600
+  tuber_my_USMeta:
+    behavior: classical
+    format: yaml
+    url: https://testingcf.jsdelivr.net/gh/tuber0613/clash-rules@main/rules/us_meta.yaml
+    interval: 3600
+  tuber_my_USFinance:
+    behavior: classical
+    format: yaml
+    url: https://testingcf.jsdelivr.net/gh/tuber0613/clash-rules@main/rules/us_finance.yaml
+    interval: 3600
+  tuber_my_MediaStdHK:
+    behavior: classical
+    format: yaml
+    url: https://testingcf.jsdelivr.net/gh/tuber0613/clash-rules@main/rules/media_stdhk.yaml
     interval: 3600
   tuber_my_NasDevExtra:
     behavior: classical
@@ -258,6 +290,9 @@ rule-providers:
     interval: 86400
 rules: #!replace
 - RULE-SET,tuber_my_DirectCustom,DIRECT
+- RULE-SET,tuber_my_ProxyOverride,Tuber · Proxies
+- RULE-SET,tuber_my_USMeta,Tuber · US
+- RULE-SET,tuber_my_USFinance,Tuber · US
 - RULE-SET,tuber_bm7_Lan,DIRECT
 - RULE-SET,tuber_bm7_Direct,DIRECT
 - RULE-SET,tuber_bm7_PrivateTracker,DIRECT
@@ -286,6 +321,7 @@ rules: #!replace
 - RULE-SET,tuber_bm7_Steam,Tuber · Steam
 - RULE-SET,tuber_bm7_GitHub,Tuber · Proxies
 - RULE-SET,tuber_bm7_Docker,Tuber · Proxies
+- RULE-SET,tuber_my_MediaStdHK,Tuber · StandardHK
 - RULE-SET,tuber_my_NasDevExtra,Tuber · Proxies
 - RULE-SET,tuber_bm7_GlobalMedia,Tuber · Proxies
 - RULE-SET,tuber_bm7_Proxy,Tuber · Proxies

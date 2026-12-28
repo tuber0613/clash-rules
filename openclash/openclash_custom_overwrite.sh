@@ -84,6 +84,30 @@ rule-providers:
     url: https://testingcf.jsdelivr.net/gh/tuber0613/clash-rules@main/rules/gemini_extra.yaml
     path: "./rule_provider/my_GeminiExtra.yaml"
     interval: 3600
+  my_ProxyOverride:
+    type: http
+    behavior: classical
+    url: https://testingcf.jsdelivr.net/gh/tuber0613/clash-rules@main/rules/proxy_override.yaml
+    path: "./rule_provider/my_ProxyOverride.yaml"
+    interval: 3600
+  my_USMeta:
+    type: http
+    behavior: classical
+    url: https://testingcf.jsdelivr.net/gh/tuber0613/clash-rules@main/rules/us_meta.yaml
+    path: "./rule_provider/my_USMeta.yaml"
+    interval: 3600
+  my_USFinance:
+    type: http
+    behavior: classical
+    url: https://testingcf.jsdelivr.net/gh/tuber0613/clash-rules@main/rules/us_finance.yaml
+    path: "./rule_provider/my_USFinance.yaml"
+    interval: 3600
+  my_MediaStdHK:
+    type: http
+    behavior: classical
+    url: https://testingcf.jsdelivr.net/gh/tuber0613/clash-rules@main/rules/media_stdhk.yaml
+    path: "./rule_provider/my_MediaStdHK.yaml"
+    interval: 3600
   my_NasDevExtra:
     type: http
     behavior: classical
@@ -260,6 +284,9 @@ rule-providers:
     interval: 86400
 rules:
 - RULE-SET,my_DirectCustom,DIRECT
+- RULE-SET,my_ProxyOverride,Proxies
+- RULE-SET,my_USMeta,US
+- RULE-SET,my_USFinance,US
 - RULE-SET,bm7_Lan,DIRECT
 - RULE-SET,bm7_Direct,DIRECT
 - RULE-SET,bm7_PrivateTracker,DIRECT
@@ -288,6 +315,7 @@ rules:
 - RULE-SET,bm7_Steam,Steam
 - RULE-SET,bm7_GitHub,Proxies
 - RULE-SET,bm7_Docker,Proxies
+- RULE-SET,my_MediaStdHK,StandardHK
 - RULE-SET,my_NasDevExtra,Proxies
 - RULE-SET,bm7_GlobalMedia,Proxies
 - RULE-SET,bm7_Proxy,Proxies
@@ -372,6 +400,17 @@ groups:
   PayPal:
     match:
     - PayPal
+    fallback: Proxies
+  US:
+    match:
+    - "\\bUS\\b"
+    - 美国
+    fallback: Proxies
+  StandardHK:
+    match:
+    - "\\bStandardHK\\b"
+    - 标准HK
+    - 标准 HK
     fallback: Proxies
   Final:
     match:
