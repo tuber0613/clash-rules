@@ -50,8 +50,10 @@ spec["groups"].each do |key, definition|
   next unless pattern
   next if groups.any? { |g| g["name"] == key } || target[key] != target[definition["fallback"]]
   next unless node_names.any? { |n| Regexp.new(pattern, Regexp::IGNORECASE).match?(n) }
-  groups << {"name"=>key, "type"=>"url-test", "include-all"=>true, "filter"=>pattern,
-             "url"=>"https://www.gstatic.com/generate_204", "interval"=>300, "tolerance"=>30}
+  group = {"name"=>key, "type"=>"url-test", "include-all"=>true, "filter"=>pattern,
+           "url"=>"https://www.gstatic.com/generate_204", "interval"=>300, "tolerance"=>30}
+  groups << group
+  cfg["proxy-groups"] << group
   target[key] = key
 end
 groups.each do |g|
